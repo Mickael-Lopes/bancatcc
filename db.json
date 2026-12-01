@@ -1,0 +1,23 @@
+{
+"usuarios": [
+{ "id": 1, "nome": "Ana Aluna", "email": "ana@univ.edu.br", "senha": "123", "perfil": "ALUNO", 
+"ativo": true },
+{ "id": 2, "nome": "Carlos Lima", "email": "carlos@univ.edu.br", "senha": "123", "perfil": 
+"PROFESSOR", "ativo": true },
+{ "id": 3, "nome": "Helena Costa", "email": "helena@univ.edu.br", "senha": "123", "perfil": 
+"COORDENADOR", "ativo": true }
+],
+"cursos": [],
+"alunos": [],
+"professores": [],
+"periodos": [],
+"tccs": [],
+"arquivos": [],
+"salas": [],
+"disponibilidades": [],
+"bancas": [],
+"membrosBanca": [],
+"avaliacoes": [],
+"atas": [],
+"notificacoes": []
+}
