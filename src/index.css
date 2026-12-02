@@ -647,7 +647,7 @@ button:focus-visible {
 .acoes-tabela {
   display: inline-flex;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-end;
 }
 
@@ -793,6 +793,29 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+
+.resultado-banca {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: #f5f7f2;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.resultado-banca strong {
+  display: block;
+  font-family: 'Manrope', sans-serif;
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+.texto-limitado {
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .info-lista {

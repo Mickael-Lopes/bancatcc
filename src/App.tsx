@@ -2,6 +2,8 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import SessaoProvider from './contexts/SessaoProvider';
 import LayoutPrincipal from './layouts/LayoutPrincipal';
 import RotaProtegida from './layouts/RotaProtegida';
+import AgendaBancas from './pages/AgendaBancas';
+import AvaliacaoBanca from './pages/AvaliacaoBanca';
 import EnvioPdf from './pages/EnvioPdf';
 import Login from './pages/Login';
 import MeuTcc from './pages/MeuTcc';
@@ -56,6 +58,22 @@ export default function App() {
               element={
                 <RotaProtegida perfis={['PROFESSOR']}>
                   <Orientacoes />
+                </RotaProtegida>
+              }
+            />
+            <Route
+              path="avaliacoes"
+              element={
+                <RotaProtegida perfis={['PROFESSOR']}>
+                  <AvaliacaoBanca />
+                </RotaProtegida>
+              }
+            />
+            <Route
+              path="agenda"
+              element={
+                <RotaProtegida perfis={['COORDENADOR']}>
+                  <AgendaBancas />
                 </RotaProtegida>
               }
             />
