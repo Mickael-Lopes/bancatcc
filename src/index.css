@@ -821,6 +821,34 @@ footer span:last-child {
   padding: 36px;
 }
 
+.usuarios-teste {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.usuarios-teste button {
+  border: 1px solid var(--line);
+  background: #fafbf8;
+  border-radius: 7px;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 12px;
+  color: #6c7569;
+}
+
+.usuarios-teste button:hover {
+  background: #edf2e8;
+}
+
+.usuarios-teste strong {
+  display: inline-block;
+  width: 90px;
+  color: var(--ink);
+}
+
 .mobile-menu {
   display: none;
 }
