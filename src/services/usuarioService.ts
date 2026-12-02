@@ -10,8 +10,14 @@ export const usuarioService = {
     const usuario = encontrados[0];
     if (!usuario) throw new Error('E-mail ou senha inválidos.');
     if (!usuario.ativo) throw new Error('Este usuário está inativo. Procure a coordenação.');
-    const { senha: _senha, ...semSenha } = usuario;
-    return semSenha;
+    return {
+      id: usuario.id,
+      nome: usuario.nome,
+      email: usuario.email,
+      perfil: usuario.perfil,
+      ativo: usuario.ativo,
+      criadoEm: usuario.criadoEm,
+    };
   },
   async emailEmUso(email: string, ignorarId?: number): Promise<boolean> {
     const encontrados = await request<Usuario[]>(`/usuarios${montarQuery({ email: email.trim().toLowerCase() })}`);
