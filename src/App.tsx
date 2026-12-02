@@ -2,7 +2,9 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import SessaoProvider from './contexts/SessaoProvider';
 import LayoutPrincipal from './layouts/LayoutPrincipal';
 import RotaProtegida from './layouts/RotaProtegida';
+import EnvioPdf from './pages/EnvioPdf';
 import Login from './pages/Login';
+import MeuTcc from './pages/MeuTcc';
 import NaoEncontrada from './pages/NaoEncontrada';
 import Painel from './pages/Painel';
 import Periodos from './pages/Periodos';
@@ -23,6 +25,22 @@ export default function App() {
             }
           >
             <Route index element={<Painel />} />
+            <Route
+              path="meu-tcc"
+              element={
+                <RotaProtegida perfis={['ALUNO']}>
+                  <MeuTcc />
+                </RotaProtegida>
+              }
+            />
+            <Route
+              path="envio-pdf"
+              element={
+                <RotaProtegida perfis={['ALUNO']}>
+                  <EnvioPdf />
+                </RotaProtegida>
+              }
+            />
             <Route
               path="salas"
               element={

@@ -711,6 +711,24 @@ button:focus-visible {
   border-radius: 9px;
 }
 
+.alert-info {
+  --bs-alert-bg: #eef3f4;
+  --bs-alert-border-color: #d6e3e6;
+  --bs-alert-color: #335964;
+}
+
+.alert-success {
+  --bs-alert-bg: #edf2e8;
+  --bs-alert-border-color: #d5e2cc;
+  --bs-alert-color: #2f5a3e;
+}
+
+.alert-warning {
+  --bs-alert-bg: #f8f2e3;
+  --bs-alert-border-color: #eddfbd;
+  --bs-alert-color: #6f5520;
+}
+
 .empty-state {
   background: #fff;
   border: 1px dashed #ced8c3;
@@ -731,6 +749,35 @@ button:focus-visible {
   gap: 12px;
   padding: 50px 0;
   color: #74895b;
+}
+
+.arquivo-selecionado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f5f7f2;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px 15px;
+  margin-bottom: 16px;
+  color: #4c6b52;
+}
+
+.arquivo-selecionado strong,
+.arquivo-selecionado small {
+  display: block;
+}
+
+.arquivo-selecionado small {
+  color: #8b9483;
+}
+
+.link-arquivo {
+  color: var(--green);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .info-lista {

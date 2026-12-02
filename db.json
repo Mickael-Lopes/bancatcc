@@ -9,7 +9,8 @@
     { "id": 7, "nome": "Marina Duarte", "email": "marina@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:10:00" },
     { "id": 8, "nome": "Roberto Nunes", "email": "roberto@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:20:00" },
     { "id": 9, "nome": "Juliana Prado", "email": "juliana@ufsc.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-02T11:00:00" },
-    { "id": 10, "nome": "Paulo Teixeira", "email": "paulo@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-02T11:30:00" }
+    { "id": 10, "nome": "Paulo Teixeira", "email": "paulo@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-02T11:30:00" },
+    { "id": 11, "nome": "Gabriel Martins", "email": "gabriel@univ.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-05T09:30:00" }
   ],
   "cursos": [
     { "id": 1, "nome": "Sistemas de Informação", "codigo": "SI", "coordenadorId": 3 },
@@ -19,7 +20,8 @@
     { "id": 1, "usuarioId": 1, "cursoId": 1, "matricula": "20221001" },
     { "id": 2, "usuarioId": 4, "cursoId": 1, "matricula": "20221014" },
     { "id": 3, "usuarioId": 5, "cursoId": 2, "matricula": "20222003" },
-    { "id": 4, "usuarioId": 6, "cursoId": 1, "matricula": "20221027" }
+    { "id": 4, "usuarioId": 6, "cursoId": 1, "matricula": "20221027" },
+    { "id": 5, "usuarioId": 11, "cursoId": 2, "matricula": "20222019" }
   ],
   "professores": [
     { "id": 1, "usuarioId": 2, "siape": "1845210", "titulacao": "DOUTOR", "areaAtuacao": "Engenharia de Software", "externo": false, "instituicaoOrigem": "" },

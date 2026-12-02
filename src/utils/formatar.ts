@@ -24,7 +24,19 @@ export function formatarNota(nota: number | null | undefined): string {
   return nota.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
 }
 
+const rotulosEspeciais: Record<string, string> = {
+  PRE_BANCA: 'Pré-banca',
+  VERSAO_CORRIGIDA: 'Versão corrigida',
+  VERSAO_FINAL: 'Versão final',
+  HIBRIDA: 'Híbrida',
+  CONCLUIDO: 'Concluído',
+  APTO_BANCA: 'Apto para banca',
+  APROVADO_ORIENTADOR: 'Aprovado pelo orientador',
+  NOTIFICACAO: 'Notificação',
+};
+
 export function formatarRotulo(valor: string): string {
+  if (rotulosEspeciais[valor]) return rotulosEspeciais[valor];
   const texto = valor.toLowerCase().replaceAll('_', ' ');
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
