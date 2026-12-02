@@ -3,6 +3,8 @@ import SessaoProvider from './contexts/SessaoProvider';
 import LayoutPrincipal from './layouts/LayoutPrincipal';
 import RotaProtegida from './layouts/RotaProtegida';
 import AgendaBancas from './pages/AgendaBancas';
+import AtaBanca from './pages/AtaBanca';
+import Disponibilidade from './pages/Disponibilidade';
 import AvaliacaoBanca from './pages/AvaliacaoBanca';
 import EnvioPdf from './pages/EnvioPdf';
 import Login from './pages/Login';
@@ -69,6 +71,15 @@ export default function App() {
                 </RotaProtegida>
               }
             />
+            <Route
+              path="disponibilidade"
+              element={
+                <RotaProtegida perfis={['PROFESSOR']}>
+                  <Disponibilidade />
+                </RotaProtegida>
+              }
+            />
+            <Route path="bancas/:id/ata" element={<AtaBanca />} />
             <Route
               path="agenda"
               element={

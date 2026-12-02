@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Send } from 'lucide-react';
+import { FileText, Send } from 'lucide-react';
 import Alert from '../components/Alert';
 import { BadgeStatus } from '../components/Badge';
 import Button from '../components/Button';
@@ -18,6 +18,8 @@ import type { ArquivoTcc } from '../models/ArquivoTcc';
 import { STATUS_ATIVOS, encontrarConflitoMembros, encontrarConflitoSala, fimDaBanca } from '../models/Banca';
 import type { ModalidadeBanca, NovaBanca } from '../models/Banca';
 import type { MembroBanca, PapelMembro } from '../models/MembroBanca';
+import { calcularHorariosLivres } from '../models/Disponibilidade';
+import type { Disponibilidade } from '../models/Disponibilidade';
 import { dentroDaJanela } from '../models/PeriodoLetivo';
 import type { PeriodoLetivo } from '../models/PeriodoLetivo';
 import type { Professor } from '../models/Professor';
@@ -25,6 +27,7 @@ import type { Sala } from '../models/Sala';
 import type { Tcc } from '../models/Tcc';
 import { arquivoService } from '../services/arquivoService';
 import { bancaService, membroBancaService } from '../services/bancaService';
+import { disponibilidadeService } from '../services/disponibilidadeService';
 import type { BancaDetalhada } from '../services/bancaService';
 import { notificacaoService } from '../services/notificacaoService';
 import { periodoService } from '../services/periodoService';
@@ -32,7 +35,7 @@ import { professorService } from '../services/professorService';
 import { salaService } from '../services/salaService';
 import { tccService } from '../services/tccService';
 import { usuarioService } from '../services/usuarioService';
-import { formatarData, formatarDataHora, formatarHora, formatarRotulo } from '../utils/formatar';
+import { formatarData, formatarDataHora, formatarHora, formatarNota, formatarRotulo } from '../utils/formatar';
 
 interface DadosSolicitacao {
   tcc: Tcc | undefined;
@@ -41,6 +44,7 @@ interface DadosSolicitacao {
   professores: Professor[];
   salas: Sala[];
   bancas: BancaDetalhada[];
+  disponibilidades: Disponibilidade[];
 }
 
 interface FormularioBanca {
@@ -76,6 +80,7 @@ const dadosVazios: DadosSolicitacao = {
   professores: [],
   salas: [],
   bancas: [],
+  disponibilidades: [],
 };
 
 const modalidades: ModalidadeBanca[] = ['PRESENCIAL', 'REMOTA', 'HIBRIDA'];
@@ -137,17 +142,18 @@ export default function SolicitarBanca() {
   const buscar = useCallback(async (): Promise<DadosSolicitacao> => {
     const tcc = alunoId ? await tccService.buscarDoAluno(alunoId) : undefined;
     if (!tcc) return dadosVazios;
-    const [arquivos, periodo, professores, salas, bancas] = await Promise.all([
+    const [arquivos, periodo, professores, salas, bancas, disponibilidades] = await Promise.all([
       arquivoService.listarPorTcc(tcc.id),
       periodoService.buscarPorId(tcc.periodoId),
       professorService.listarComUsuario(),
       salaService.listar(),
       bancaService.listarDetalhadas(),
+      disponibilidadeService.listar(),
     ]);
     const arquivoAprovado = arquivos
       .filter((a) => a.tipo === 'PRE_BANCA' && a.status === 'APROVADO_ORIENTADOR')
       .sort((a, b) => b.versao - a.versao)[0];
-    return { tcc, arquivoAprovado, periodo, professores, salas, bancas };
+    return { tcc, arquivoAprovado, periodo, professores, salas, bancas, disponibilidades };
   }, [alunoId]);
   const { dados, carregando, erro, recarregar } = useRecurso(buscar, dadosVazios);
   const [form, setForm] = useState<FormularioBanca>(formularioVazio);
@@ -155,7 +161,7 @@ export default function SolicitarBanca() {
   const [enviando, setEnviando] = useState(false);
   const [mensagem, setMensagem] = useState<{ tipo: 'success' | 'danger'; texto: string } | null>(null);
 
-  const { tcc, arquivoAprovado, periodo, professores, salas, bancas } = dados;
+  const { tcc, arquivoAprovado, periodo, professores, salas, bancas, disponibilidades } = dados;
   const bancaAtual = tcc
     ? bancas.filter((b) => b.tccId === tcc.id).sort((a, b) => b.criadoEm.localeCompare(a.criadoEm))[0]
     : undefined;
@@ -175,6 +181,14 @@ export default function SolicitarBanca() {
       label: `${s.nome} · bloco ${s.bloco} · ${s.capacidade} lugares${s.possuiProjetor ? ' · projetor' : ''}${ocupada ? ' (ocupada neste horário)' : ''}`,
     };
   });
+
+  const titularesEscolhidos = [presidenteId, form.avaliador1Id, form.avaliador2Id].filter(Boolean).map(Number);
+  const todosTitulares = titularesEscolhidos.length === 3 && new Set(titularesEscolhidos).size === 3;
+  const horariosLivres = todosTitulares
+    ? calcularHorariosLivres(titularesEscolhidos, disponibilidades, bancas, Number(form.duracaoMinutos)).filter(
+        (h) => !periodo || dentroDaJanela(periodo, h),
+      )
+    : [];
 
   function alterar(e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
     const { name, value } = e.target;
@@ -298,6 +312,25 @@ export default function SolicitarBanca() {
             ]}
             data={bancaAtual.membrosBanca}
           />
+          {bancaAtual.status === 'REALIZADA' && bancaAtual.resultado && (
+            <div className="resultado-banca mt-3">
+              <div>
+                <span className="eyebrow">RESULTADO</span>
+                <strong>{formatarRotulo(bancaAtual.resultado)}</strong>
+              </div>
+              <div>
+                <span className="eyebrow">NOTA FINAL</span>
+                <strong>{formatarNota(bancaAtual.notaFinal)}</strong>
+              </div>
+              <div>
+                <span className="eyebrow">PRAZO PARA CORREÇÕES</span>
+                <strong>{bancaAtual.prazoCorrecoes ? formatarData(bancaAtual.prazoCorrecoes) : '—'}</strong>
+              </div>
+              <Link className="btn btn-sm btn-outline-primary align-self-center" to={`/bancas/${bancaAtual.id}/ata`}>
+                <FileText size={14} /> Ver ata
+              </Link>
+            </div>
+          )}
         </Card>
       );
     if (tcc.status !== 'APTO_BANCA' || !arquivoAprovado)
@@ -360,6 +393,33 @@ export default function SolicitarBanca() {
               {formatarData(periodo.fimAgendamento)}.
             </p>
           )}
+          <div className="horarios-livres">
+            <span className="form-label d-block">Horários livres em comum</span>
+            {!todosTitulares ? (
+              <p className="small mb-0">Escolha o presidente e os dois avaliadores para ver os horários em que todos estão disponíveis.</p>
+            ) : horariosLivres.length === 0 ? (
+              <p className="small mb-0">
+                Os professores escolhidos não têm horários livres em comum para {form.duracaoMinutos} minutos. Troque algum membro ou combine
+                uma data diretamente com eles.
+              </p>
+            ) : (
+              <div className="d-flex flex-wrap gap-2">
+                {horariosLivres.map((h) => (
+                  <button
+                    key={h}
+                    type="button"
+                    className={`horario ${form.dataHora === h ? 'active' : ''}`}
+                    onClick={() => {
+                      setForm((anterior) => ({ ...anterior, dataHora: h }));
+                      setErros((anterior) => ({ ...anterior, dataHora: undefined, geral: undefined }));
+                    }}
+                  >
+                    {formatarData(h)} · {formatarHora(h)}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <div className="row">
             <Input
               className="col-md-4"

@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import type { ChangeEvent } from 'react';
-import { CalendarClock, Check, Eye, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CalendarClock, Check, Eye, FileText, X } from 'lucide-react';
 import Alert from '../components/Alert';
 import { BadgeStatus } from '../components/Badge';
 import Button from '../components/Button';
@@ -290,6 +291,11 @@ export default function AgendaBancas() {
                 <Button size="sm" variant="outline-secondary" onClick={() => abrir(b, 'detalhes')}>
                   <Eye size={14} /> Detalhes
                 </Button>
+                {b.status === 'REALIZADA' && (
+                  <Link className="btn btn-sm btn-outline-primary" to={`/bancas/${b.id}/ata`}>
+                    <FileText size={14} /> Ata
+                  </Link>
+                )}
                 {(b.status === 'SOLICITADA' || b.status === 'REAGENDADA') && (
                   <Button size="sm" variant="success" onClick={() => abrir(b, 'confirmar')}>
                     <Check size={14} /> Confirmar

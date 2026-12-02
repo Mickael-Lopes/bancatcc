@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Check, ClipboardPen, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Check, ClipboardPen, FileText, X } from 'lucide-react';
 import Alert from '../components/Alert';
 import { BadgeStatus } from '../components/Badge';
 import Button from '../components/Button';
@@ -178,6 +179,9 @@ export default function AvaliacaoBanca() {
             <span className="eyebrow">SUA NOTA</span>
             <strong>{minha ? formatarNota(minha.nota) : '—'}</strong>
           </div>
+          <Link className="btn btn-sm btn-outline-primary align-self-center" to={`/bancas/${banca.id}/ata`}>
+            <FileText size={14} /> Ver ata
+          </Link>
         </div>
       );
     if (!ehTitular(membro)) return <p className="small mb-0">Como suplente, você só registra nota se substituir um titular.</p>;
