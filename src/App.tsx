@@ -5,6 +5,8 @@ import RotaProtegida from './layouts/RotaProtegida';
 import EnvioPdf from './pages/EnvioPdf';
 import Login from './pages/Login';
 import MeuTcc from './pages/MeuTcc';
+import Orientacoes from './pages/Orientacoes';
+import SolicitarBanca from './pages/SolicitarBanca';
 import NaoEncontrada from './pages/NaoEncontrada';
 import Painel from './pages/Painel';
 import Periodos from './pages/Periodos';
@@ -38,6 +40,22 @@ export default function App() {
               element={
                 <RotaProtegida perfis={['ALUNO']}>
                   <EnvioPdf />
+                </RotaProtegida>
+              }
+            />
+            <Route
+              path="solicitar-banca"
+              element={
+                <RotaProtegida perfis={['ALUNO']}>
+                  <SolicitarBanca />
+                </RotaProtegida>
+              }
+            />
+            <Route
+              path="orientacoes"
+              element={
+                <RotaProtegida perfis={['PROFESSOR']}>
+                  <Orientacoes />
                 </RotaProtegida>
               }
             />

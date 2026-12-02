@@ -8,6 +8,8 @@ export type ResultadoBanca = 'APROVADO' | 'APROVADO_COM_RESSALVAS' | 'REPROVADO'
 
 export const statusBancas: StatusBanca[] = ['SOLICITADA', 'CONFIRMADA', 'REALIZADA', 'CANCELADA', 'REAGENDADA'];
 
+export const STATUS_ATIVOS: StatusBanca[] = ['SOLICITADA', 'CONFIRMADA', 'REAGENDADA'];
+
 export const NOTA_MINIMA = 6;
 
 export interface Banca {
@@ -49,9 +51,22 @@ export function encontrarConflitoSala(
     (b) =>
       b.id !== nova.id &&
       b.salaId === nova.salaId &&
-      b.status !== 'CANCELADA' &&
+      STATUS_ATIVOS.includes(b.status) &&
       horariosSobrepostos(nova, b),
   );
+}
+
+export function encontrarConflitoMembros(
+  professores: number[],
+  nova: Horario & { id?: number },
+  bancas: (Banca & { membrosBanca: MembroBanca[] })[],
+): { banca: Banca; professorId: number } | undefined {
+  for (const banca of bancas) {
+    if (banca.id === nova.id || !STATUS_ATIVOS.includes(banca.status) || !horariosSobrepostos(nova, banca)) continue;
+    const ocupado = banca.membrosBanca.find((m) => professores.includes(m.professorId) && m.statusConvite !== 'RECUSADO');
+    if (ocupado) return { banca, professorId: ocupado.professorId };
+  }
+  return undefined;
 }
 
 export function calcularNotaFinal(membros: MembroBanca[], avaliacoes: Avaliacao[]): number | null {

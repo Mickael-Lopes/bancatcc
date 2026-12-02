@@ -77,6 +77,15 @@ button:focus-visible {
   font-weight: 600;
 }
 
+.btn-success {
+  --bs-btn-bg: #4a8a5f;
+  --bs-btn-border-color: #4a8a5f;
+  --bs-btn-hover-bg: #3c7550;
+  --bs-btn-hover-border-color: #3c7550;
+  --bs-btn-active-bg: #33664a;
+  --bs-btn-active-border-color: #33664a;
+}
+
 .btn-sm {
   padding: 6px 11px;
   font-size: 12px;
@@ -709,6 +718,12 @@ button:focus-visible {
 .alert {
   font-size: 13px;
   border-radius: 9px;
+}
+
+.alert-danger {
+  --bs-alert-bg: #fbecea;
+  --bs-alert-border-color: #f1d2cd;
+  --bs-alert-color: #8a2f25;
 }
 
 .alert-info {

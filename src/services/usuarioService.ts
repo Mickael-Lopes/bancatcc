@@ -1,5 +1,5 @@
 import { criarServicoCrud, montarQuery, request } from './api';
-import type { NovoUsuario, Usuario, UsuarioLogado } from '../models/Usuario';
+import type { NovoUsuario, PerfilUsuario, Usuario, UsuarioLogado } from '../models/Usuario';
 
 const crud = criarServicoCrud<Usuario, NovoUsuario>('usuarios');
 
@@ -19,6 +19,7 @@ export const usuarioService = {
       criadoEm: usuario.criadoEm,
     };
   },
+  listarPorPerfil: (perfil: PerfilUsuario) => request<Usuario[]>(`/usuarios?perfil=${perfil}&ativo=true`),
   async emailEmUso(email: string, ignorarId?: number): Promise<boolean> {
     const encontrados = await request<Usuario[]>(`/usuarios${montarQuery({ email: email.trim().toLowerCase() })}`);
     return encontrados.some((u) => u.id !== ignorarId);
