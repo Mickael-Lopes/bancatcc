@@ -69,6 +69,21 @@ export function encontrarConflitoMembros(
   return undefined;
 }
 
+export function contarBancas(bancas: Banca[]): { solicitadas: number; confirmadas: number; realizadas: number } {
+  return {
+    solicitadas: bancas.filter((b) => b.status === 'SOLICITADA' || b.status === 'REAGENDADA').length,
+    confirmadas: bancas.filter((b) => b.status === 'CONFIRMADA').length,
+    realizadas: bancas.filter((b) => b.status === 'REALIZADA').length,
+  };
+}
+
+export function proximasBancas<T extends Banca>(bancas: T[], limite = 5, agora: Date = new Date()): T[] {
+  return bancas
+    .filter((b) => STATUS_ATIVOS.includes(b.status) && fimDaBanca(b) >= agora)
+    .sort((a, b) => a.dataHoraInicio.localeCompare(b.dataHoraInicio))
+    .slice(0, limite);
+}
+
 export function calcularNotaFinal(membros: MembroBanca[], avaliacoes: Avaliacao[]): number | null {
   const titulares = membros.filter(ehTitular).map((m) => m.id);
   const notas = avaliacoes.filter((a) => titulares.includes(a.membroBancaId)).map((a) => a.nota);

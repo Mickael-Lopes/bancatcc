@@ -12,6 +12,7 @@ import MeuTcc from './pages/MeuTcc';
 import Orientacoes from './pages/Orientacoes';
 import SolicitarBanca from './pages/SolicitarBanca';
 import NaoEncontrada from './pages/NaoEncontrada';
+import Notificacoes from './pages/Notificacoes';
 import Painel from './pages/Painel';
 import Periodos from './pages/Periodos';
 import Professores from './pages/Professores';
@@ -80,6 +81,7 @@ export default function App() {
               }
             />
             <Route path="bancas/:id/ata" element={<AtaBanca />} />
+            <Route path="notificacoes" element={<Notificacoes />} />
             <Route
               path="agenda"
               element={

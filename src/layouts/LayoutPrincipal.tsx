@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Sidebar from '../components/Sidebar';
 import { rotuloPerfil, useSessaoAtiva, useSessao } from '../contexts/sessao';
 import { notificacaoService } from '../services/notificacaoService';
+import type { ContextoLayout } from './contextoLayout';
 import { menusPorPerfil } from './menus';
 
 export default function LayoutPrincipal() {
@@ -13,6 +14,8 @@ export default function LayoutPrincipal() {
   const navegar = useNavigate();
   const [menuAberto, setMenuAberto] = useState(false);
   const [naoLidas, setNaoLidas] = useState(0);
+  const [versaoNotificacoes, setVersaoNotificacoes] = useState(0);
+  const contexto = useMemo<ContextoLayout>(() => ({ atualizarNaoLidas: () => setVersaoNotificacoes((v) => v + 1) }), []);
 
   const itens = menusPorPerfil[sessao.usuario.perfil];
   const atual = itens.find((item) => item.caminho === local.pathname);
@@ -30,7 +33,7 @@ export default function LayoutPrincipal() {
     return () => {
       ativo = false;
     };
-  }, [sessao.usuario.id, local.pathname]);
+  }, [sessao.usuario.id, local.pathname, versaoNotificacoes]);
 
   function sairDoSistema() {
     sair();
@@ -55,7 +58,7 @@ export default function LayoutPrincipal() {
           aoSair={sairDoSistema}
         />
         <main className="main-content">
-          <Outlet />
+          <Outlet context={contexto} />
           <footer>
             bancatcc. <span>Do PDF à defesa, tudo em um só lugar.</span>
             <span>Sistema de agendamento de bancas</span>

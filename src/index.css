@@ -822,6 +822,188 @@ button:focus-visible {
   color: #fff;
 }
 
+.lista-acoes,
+.lista-bancas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.acao {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.lista-acoes li:last-child .acao,
+.lista-bancas li:last-child {
+  border-bottom: 0;
+}
+
+a.acao:hover {
+  background: #f7f9f5;
+}
+
+.acao strong,
+.acao small {
+  display: block;
+}
+
+.acao small {
+  color: #858c82;
+  margin-top: 2px;
+}
+
+.acao-icone {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.acao-pendente {
+  background: #f8efe0;
+  color: #b07d32;
+}
+
+.acao-info {
+  background: #eaf1f3;
+  color: #4b7480;
+}
+
+.acao-ok {
+  background: #e7f0e2;
+  color: #4a7a52;
+}
+
+.lista-bancas li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.data-banca {
+  width: 64px;
+  flex-shrink: 0;
+  text-align: center;
+  background: #f1f4ed;
+  border-radius: 9px;
+  padding: 7px 4px;
+}
+
+.data-banca strong,
+.data-banca small {
+  display: block;
+}
+
+.data-banca small {
+  color: #858c82;
+  font-size: 11px;
+}
+
+.lista-bancas .texto-limitado {
+  max-width: 100%;
+}
+
+.etapas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.etapas li {
+  text-align: center;
+  font-size: 12px;
+  color: #8b9483;
+  position: relative;
+}
+
+.etapas li span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 8px;
+  background: #eef1ea;
+  color: #8b9483;
+  font-weight: 700;
+}
+
+.etapas li.feita span {
+  background: #32664f;
+  color: #fff;
+}
+
+.etapas li.atual span {
+  background: #e9eddb;
+  color: #32664f;
+  box-shadow: 0 0 0 2px #32664f;
+}
+
+.etapas li.feita,
+.etapas li.atual {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lista-notificacoes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.lista-notificacoes li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lista-notificacoes li:last-child {
+  border-bottom: 0;
+}
+
+.lista-notificacoes li.nao-lida {
+  background: #f7faf4;
+}
+
+.lista-notificacoes p {
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.icone-notificacao {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #edf3e6;
+  color: #5f7a52;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ponto-novo {
+  font-size: 10px;
+  font-weight: 700;
+  color: #bf704e;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
 .resultado-banca {
   display: grid;
   grid-template-columns: repeat(3, 1fr) auto;
