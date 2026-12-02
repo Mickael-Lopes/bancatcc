@@ -5,6 +5,9 @@ import RotaProtegida from './layouts/RotaProtegida';
 import Login from './pages/Login';
 import NaoEncontrada from './pages/NaoEncontrada';
 import Painel from './pages/Painel';
+import Periodos from './pages/Periodos';
+import Professores from './pages/Professores';
+import Salas from './pages/Salas';
 
 export default function App() {
   return (
@@ -20,6 +23,30 @@ export default function App() {
             }
           >
             <Route index element={<Painel />} />
+            <Route
+              path="salas"
+              element={
+                <RotaProtegida perfis={['COORDENADOR']}>
+                  <Salas />
+                </RotaProtegida>
+              }
+            />
+            <Route
+              path="periodos"
+              element={
+                <RotaProtegida perfis={['COORDENADOR']}>
+                  <Periodos />
+                </RotaProtegida>
+              }
+            />
+            <Route
+              path="professores"
+              element={
+                <RotaProtegida perfis={['COORDENADOR']}>
+                  <Professores />
+                </RotaProtegida>
+              }
+            />
             <Route path="*" element={<NaoEncontrada />} />
           </Route>
         </Routes>

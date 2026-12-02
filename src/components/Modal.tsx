@@ -13,12 +13,17 @@ interface ModalProps {
 
 export default function Modal({ show, title, onClose, children, rodape, tamanho }: ModalProps) {
   const caixa = useRef<HTMLDivElement>(null);
+  const fechar = useRef(onClose);
+
+  useEffect(() => {
+    fechar.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!show) return;
     caixa.current?.focus();
     const aoPressionar = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') fechar.current();
     };
     document.addEventListener('keydown', aoPressionar);
     document.body.classList.add('modal-open');
@@ -26,7 +31,7 @@ export default function Modal({ show, title, onClose, children, rodape, tamanho 
       document.removeEventListener('keydown', aoPressionar);
       document.body.classList.remove('modal-open');
     };
-  }, [show, onClose]);
+  }, [show]);
 
   if (!show) return null;
 
