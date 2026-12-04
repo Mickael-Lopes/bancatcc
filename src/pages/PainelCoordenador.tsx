@@ -21,7 +21,7 @@ import type { BancaDetalhada } from '../services/bancaService';
 import { periodoService } from '../services/periodoService';
 import { salaService } from '../services/salaService';
 import { tccService } from '../services/tccService';
-import { formatarData, formatarHora } from '../utils/formatar';
+import { formatarData, formatarHora, paraDataLocal } from '../utils/formatar';
 
 interface DadosPainelCoordenador {
   bancas: BancaDetalhada[];
@@ -53,7 +53,7 @@ export default function PainelCoordenador() {
   const { dados, carregando, erro } = useRecurso(buscarPainel, dadosVazios);
   const { bancas, tccs, alunos, periodos, atas, salas } = dados;
   const agora = new Date();
-  const hoje = agora.toISOString().slice(0, 10);
+  const hoje = paraDataLocal(agora);
 
   const contagem = contarBancas(bancas);
   const aguardando = bancas.filter((b) => b.status === 'SOLICITADA' || b.status === 'REAGENDADA');

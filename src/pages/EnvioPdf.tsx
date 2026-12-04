@@ -23,7 +23,7 @@ import { notificacaoService } from '../services/notificacaoService';
 import { periodoService } from '../services/periodoService';
 import { professorService } from '../services/professorService';
 import { tccService } from '../services/tccService';
-import { formatarData, formatarRotulo } from '../utils/formatar';
+import { formatarData, formatarRotulo, paraDataLocal } from '../utils/formatar';
 
 interface DadosEnvio {
   tcc: Tcc | undefined;
@@ -70,7 +70,7 @@ export default function EnvioPdf() {
   const { tcc, arquivos, periodo } = dados;
   const tiposPermitidos = tcc ? tiposPorStatus[tcc.status] : [];
   const pendente = arquivos.find((a) => a.status === 'PENDENTE');
-  const hoje = new Date().toISOString().slice(0, 10);
+  const hoje = paraDataLocal();
   const prazo = tipo === 'VERSAO_FINAL' || tipo === 'VERSAO_CORRIGIDA' ? periodo?.prazoEnvioVersaoFinal : periodo?.prazoEnvioPreBanca;
   const foraDoPrazo = Boolean(prazo && hoje > prazo);
   const tipoSelecionado = tipo || (tiposPermitidos.length === 1 ? tiposPermitidos[0] : '');

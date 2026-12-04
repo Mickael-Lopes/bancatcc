@@ -10,6 +10,6 @@ export const notificacaoService = {
   contarNaoLidas: async (usuarioId: number) =>
     (await request<Notificacao[]>(`/notificacoes?usuarioId=${usuarioId}&lida=false`)).length,
   marcarComoLida: (id: number) => crud.atualizar(id, { lida: true }),
-  notificar: (usuarioId: number, tipo: TipoNotificacao, mensagem: string, bancaId: number | null = null) =>
+  notificar: (usuarioId: number, tipo: TipoNotificacao, mensagem: string, bancaId?: number) =>
     crud.criar({ usuarioId, tipo, mensagem, bancaId, lida: false, enviadaEm: new Date().toISOString() }),
 };

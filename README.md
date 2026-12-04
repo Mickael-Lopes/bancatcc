@@ -4,8 +4,7 @@ Sistema web para agendar e acompanhar bancas de TCC. O aluno cadastra o trabalho
 
 ## Equipe
 
-- Mickael Lopes
-- Henrique Paixão
+- Mickael Lopes Mendes
 
 ## Tecnologias
 

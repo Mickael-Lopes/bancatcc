@@ -15,7 +15,7 @@ export const NOTA_MINIMA = 6;
 export interface Banca {
   id: number;
   tccId: number;
-  salaId: number | null;
+  salaId?: number;
   arquivoAvaliadoId: number;
   dataHoraInicio: string;
   duracaoMinutos: number;
@@ -46,7 +46,7 @@ export function encontrarConflitoSala(
   nova: Horario & Pick<Banca, 'salaId'> & { id?: number },
   bancas: Banca[],
 ): Banca | undefined {
-  if (nova.salaId === null) return undefined;
+  if (nova.salaId === undefined) return undefined;
   return bancas.find(
     (b) =>
       b.id !== nova.id &&

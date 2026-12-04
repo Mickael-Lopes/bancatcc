@@ -15,7 +15,7 @@ import type { Coluna } from '../components/Table';
 import type { NovoPeriodoLetivo, PeriodoLetivo } from '../models/PeriodoLetivo';
 import { periodoService } from '../services/periodoService';
 import { tccService } from '../services/tccService';
-import { formatarData } from '../utils/formatar';
+import { formatarData, paraDataLocal } from '../utils/formatar';
 import { useRecurso } from '../hooks/useRecurso';
 
 type ErrosPeriodo = Partial<Record<keyof NovoPeriodoLetivo, string>>;
@@ -48,7 +48,7 @@ function validar(form: NovoPeriodoLetivo, periodos: PeriodoLetivo[], idEditando:
 }
 
 function situacao(periodo: PeriodoLetivo) {
-  const hoje = new Date().toISOString().slice(0, 10);
+  const hoje = paraDataLocal();
   if (hoje < periodo.inicioAgendamento) return <Badge variant="info">Agendamento não iniciado</Badge>;
   if (hoje <= periodo.fimAgendamento) return <Badge variant="success">Agendamento aberto</Badge>;
   return <Badge>Agendamento encerrado</Badge>;

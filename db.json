@@ -1,95 +1,784 @@
 {
   "usuarios": [
-    { "id": 1, "nome": "Ana Aluna", "email": "ana@univ.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-03T10:00:00" },
-    { "id": 2, "nome": "Carlos Lima", "email": "carlos@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:00:00" },
-    { "id": 3, "nome": "Helena Costa", "email": "helena@univ.edu.br", "senha": "123", "perfil": "COORDENADOR", "ativo": true, "criadoEm": "2026-08-01T08:00:00" },
-    { "id": 4, "nome": "Bruno Souza", "email": "bruno@univ.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-03T10:20:00" },
-    { "id": 5, "nome": "Diego Ramos", "email": "diego@univ.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-03T10:40:00" },
-    { "id": 6, "nome": "Fernanda Alves", "email": "fernanda@univ.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-04T14:00:00" },
-    { "id": 7, "nome": "Marina Duarte", "email": "marina@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:10:00" },
-    { "id": 8, "nome": "Roberto Nunes", "email": "roberto@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:20:00" },
-    { "id": 9, "nome": "Juliana Prado", "email": "juliana@ufsc.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-02T11:00:00" },
-    { "id": 10, "nome": "Paulo Teixeira", "email": "paulo@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-02T11:30:00" },
-    { "id": 11, "nome": "Gabriel Martins", "email": "gabriel@univ.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-05T09:30:00" }
+    {
+      "id": 1,
+      "nome": "Ana Aluna",
+      "email": "ana@univ.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-08-03T10:00:00"
+    },
+    {
+      "id": 2,
+      "nome": "Carlos Lima",
+      "email": "carlos@univ.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-08-01T09:00:00"
+    },
+    {
+      "id": 3,
+      "nome": "Helena Costa",
+      "email": "helena@univ.edu.br",
+      "senha": "123",
+      "perfil": "COORDENADOR",
+      "ativo": true,
+      "criadoEm": "2026-08-01T08:00:00"
+    },
+    {
+      "id": 4,
+      "nome": "Bruno Souza",
+      "email": "bruno@univ.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-08-03T10:20:00"
+    },
+    {
+      "id": 5,
+      "nome": "Diego Ramos",
+      "email": "diego@univ.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-08-03T10:40:00"
+    },
+    {
+      "id": 6,
+      "nome": "Fernanda Alves",
+      "email": "fernanda@univ.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-08-04T14:00:00"
+    },
+    {
+      "id": 7,
+      "nome": "Marina Duarte",
+      "email": "marina@univ.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-08-01T09:10:00"
+    },
+    {
+      "id": 8,
+      "nome": "Roberto Nunes",
+      "email": "roberto@univ.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-08-01T09:20:00"
+    },
+    {
+      "id": 9,
+      "nome": "Juliana Prado",
+      "email": "juliana@ufsc.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-08-02T11:00:00"
+    },
+    {
+      "id": 10,
+      "nome": "Paulo Teixeira",
+      "email": "paulo@univ.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-08-02T11:30:00"
+    },
+    {
+      "id": 11,
+      "nome": "Gabriel Martins",
+      "email": "gabriel@univ.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-08-05T09:30:00"
+    }
   ],
   "cursos": [
-    { "id": 1, "nome": "Sistemas de Informação", "codigo": "SI", "coordenadorId": 3 },
-    { "id": 2, "nome": "Ciência da Computação", "codigo": "CC", "coordenadorId": 3 }
+    {
+      "id": 1,
+      "nome": "Sistemas de Informação",
+      "codigo": "SI",
+      "coordenadorId": 3
+    },
+    {
+      "id": 2,
+      "nome": "Ciência da Computação",
+      "codigo": "CC",
+      "coordenadorId": 3
+    }
   ],
   "alunos": [
-    { "id": 1, "usuarioId": 1, "cursoId": 1, "matricula": "20221001" },
-    { "id": 2, "usuarioId": 4, "cursoId": 1, "matricula": "20221014" },
-    { "id": 3, "usuarioId": 5, "cursoId": 2, "matricula": "20222003" },
-    { "id": 4, "usuarioId": 6, "cursoId": 1, "matricula": "20221027" },
-    { "id": 5, "usuarioId": 11, "cursoId": 2, "matricula": "20222019" }
+    {
+      "id": 1,
+      "usuarioId": 1,
+      "cursoId": 1,
+      "matricula": "20221001"
+    },
+    {
+      "id": 2,
+      "usuarioId": 4,
+      "cursoId": 1,
+      "matricula": "20221014"
+    },
+    {
+      "id": 3,
+      "usuarioId": 5,
+      "cursoId": 2,
+      "matricula": "20222003"
+    },
+    {
+      "id": 4,
+      "usuarioId": 6,
+      "cursoId": 1,
+      "matricula": "20221027"
+    },
+    {
+      "id": 5,
+      "usuarioId": 11,
+      "cursoId": 2,
+      "matricula": "20222019"
+    }
   ],
   "professores": [
-    { "id": 1, "usuarioId": 2, "siape": "1845210", "titulacao": "DOUTOR", "areaAtuacao": "Engenharia de Software", "externo": false, "instituicaoOrigem": "" },
-    { "id": 2, "usuarioId": 7, "siape": "2033157", "titulacao": "MESTRE", "areaAtuacao": "Banco de Dados", "externo": false, "instituicaoOrigem": "" },
-    { "id": 3, "usuarioId": 8, "siape": "1650934", "titulacao": "DOUTOR", "areaAtuacao": "Inteligência Artificial", "externo": false, "instituicaoOrigem": "" },
-    { "id": 4, "usuarioId": 9, "siape": "3120488", "titulacao": "DOUTOR", "areaAtuacao": "Interação Humano-Computador", "externo": true, "instituicaoOrigem": "UFSC" },
-    { "id": 5, "usuarioId": 10, "siape": "2219743", "titulacao": "ESPECIALISTA", "areaAtuacao": "Redes de Computadores", "externo": false, "instituicaoOrigem": "" }
+    {
+      "id": 1,
+      "usuarioId": 2,
+      "siape": "1845210",
+      "titulacao": "DOUTOR",
+      "areaAtuacao": "Engenharia de Software",
+      "externo": false,
+      "instituicaoOrigem": ""
+    },
+    {
+      "id": 2,
+      "usuarioId": 7,
+      "siape": "2033157",
+      "titulacao": "MESTRE",
+      "areaAtuacao": "Banco de Dados",
+      "externo": false,
+      "instituicaoOrigem": ""
+    },
+    {
+      "id": 3,
+      "usuarioId": 8,
+      "siape": "1650934",
+      "titulacao": "DOUTOR",
+      "areaAtuacao": "Inteligência Artificial",
+      "externo": false,
+      "instituicaoOrigem": ""
+    },
+    {
+      "id": 4,
+      "usuarioId": 9,
+      "siape": "3120488",
+      "titulacao": "DOUTOR",
+      "areaAtuacao": "Interação Humano-Computador",
+      "externo": true,
+      "instituicaoOrigem": "UFSC"
+    },
+    {
+      "id": 5,
+      "usuarioId": 10,
+      "siape": "2219743",
+      "titulacao": "ESPECIALISTA",
+      "areaAtuacao": "Redes de Computadores",
+      "externo": false,
+      "instituicaoOrigem": ""
+    }
   ],
   "periodos": [
-    { "id": 1, "descricao": "2026-2", "inicioAgendamento": "2026-11-03", "fimAgendamento": "2026-12-18", "prazoEnvioPreBanca": "2026-11-27", "prazoEnvioVersaoFinal": "2027-01-15" }
+    {
+      "id": 1,
+      "descricao": "2026-2",
+      "inicioAgendamento": "2026-11-03",
+      "fimAgendamento": "2026-12-18",
+      "prazoEnvioPreBanca": "2026-11-27",
+      "prazoEnvioVersaoFinal": "2027-01-15"
+    }
   ],
   "tccs": [
-    { "id": 1, "alunoId": 1, "orientadorId": 1, "coorientadorId": null, "periodoId": 1, "titulo": "Aplicativo para gestão de hortas comunitárias", "resumo": "Aplicativo móvel que organiza o plantio, a colheita e a divisão de tarefas entre os participantes de hortas comunitárias do município.", "palavrasChave": "aplicativo móvel, agricultura urbana, React Native", "status": "APTO_BANCA", "criadoEm": "2026-08-10T15:30:00" },
-    { "id": 2, "alunoId": 2, "orientadorId": 2, "coorientadorId": 5, "periodoId": 1, "titulo": "Comparativo de desempenho entre MongoDB e PostgreSQL em consultas analíticas", "resumo": "Estudo experimental que mede tempo de resposta e uso de memória dos dois bancos em consultas com agregações sobre uma base de vendas.", "palavrasChave": "banco de dados, NoSQL, desempenho", "status": "AGENDADO", "criadoEm": "2026-08-12T09:00:00" },
-    { "id": 3, "alunoId": 3, "orientadorId": 1, "coorientadorId": 3, "periodoId": 1, "titulo": "Chatbot para atendimento da secretaria acadêmica", "resumo": "Desenvolvimento de um assistente virtual que responde dúvidas frequentes sobre matrícula, trancamento e emissão de documentos.", "palavrasChave": "chatbot, processamento de linguagem natural, atendimento", "status": "APROVADO_COM_RESSALVAS", "criadoEm": "2026-08-11T11:15:00" },
-    { "id": 4, "alunoId": 4, "orientadorId": 1, "coorientadorId": null, "periodoId": 1, "titulo": "Gamificação no ensino de lógica de programação", "resumo": "Proposta de uma plataforma web com desafios e ranking para turmas iniciais de algoritmos, avaliada com alunos do primeiro semestre.", "palavrasChave": "gamificação, ensino, algoritmos", "status": "EM_ANDAMENTO", "criadoEm": "2026-08-15T16:45:00" }
+    {
+      "id": 1,
+      "alunoId": 1,
+      "orientadorId": 1,
+      "coorientadorId": null,
+      "periodoId": 1,
+      "titulo": "Aplicativo para gestão de hortas comunitárias",
+      "resumo": "Aplicativo móvel que organiza o plantio, a colheita e a divisão de tarefas entre os participantes de hortas comunitárias do município.",
+      "palavrasChave": "aplicativo móvel, agricultura urbana, React Native",
+      "status": "APTO_BANCA",
+      "criadoEm": "2026-08-10T15:30:00"
+    },
+    {
+      "id": 2,
+      "alunoId": 2,
+      "orientadorId": 2,
+      "coorientadorId": 5,
+      "periodoId": 1,
+      "titulo": "Comparativo de desempenho entre MongoDB e PostgreSQL em consultas analíticas",
+      "resumo": "Estudo experimental que mede tempo de resposta e uso de memória dos dois bancos em consultas com agregações sobre uma base de vendas.",
+      "palavrasChave": "banco de dados, NoSQL, desempenho",
+      "status": "APTO_BANCA",
+      "criadoEm": "2026-08-12T09:00:00"
+    },
+    {
+      "id": 3,
+      "alunoId": 3,
+      "orientadorId": 1,
+      "coorientadorId": 3,
+      "periodoId": 1,
+      "titulo": "Chatbot para atendimento da secretaria acadêmica",
+      "resumo": "Desenvolvimento de um assistente virtual que responde dúvidas frequentes sobre matrícula, trancamento e emissão de documentos.",
+      "palavrasChave": "chatbot, processamento de linguagem natural, atendimento",
+      "status": "APROVADO_COM_RESSALVAS",
+      "criadoEm": "2026-08-11T11:15:00"
+    },
+    {
+      "id": 4,
+      "alunoId": 4,
+      "orientadorId": 1,
+      "coorientadorId": null,
+      "periodoId": 1,
+      "titulo": "Gamificação no ensino de lógica de programação",
+      "resumo": "Proposta de uma plataforma web com desafios e ranking para turmas iniciais de algoritmos, avaliada com alunos do primeiro semestre.",
+      "palavrasChave": "gamificação, ensino, algoritmos",
+      "status": "APTO_BANCA",
+      "criadoEm": "2026-08-15T16:45:00"
+    }
   ],
   "arquivos": [
-    { "id": 1, "tccId": 1, "enviadoPor": 1, "tipo": "PRE_BANCA", "versao": 1, "nomeOriginal": "tcc-hortas-v1.pdf", "caminhoStorage": "uploads/tcc-1/v1-tcc-hortas-v1.pdf", "mimeType": "application/pdf", "tamanhoBytes": 1843200, "hashSha256": "9f2b1c7e4a0d3f6b8e5c2a1d7f4e9b3c6a8d0e2f5b7c9a1e3d6f8b0c2e4a6d8f", "enviadoEm": "2026-10-28T19:12:00", "status": "REJEITADO", "observacao": "A metodologia está incompleta. Descreva como os testes com usuários foram feitos." },
-    { "id": 2, "tccId": 1, "enviadoPor": 1, "tipo": "PRE_BANCA", "versao": 2, "nomeOriginal": "tcc-hortas-v2.pdf", "caminhoStorage": "uploads/tcc-1/v2-tcc-hortas-v2.pdf", "mimeType": "application/pdf", "tamanhoBytes": 2017484, "hashSha256": "1a3c5e7f9b2d4f6a8c0e1b3d5f7a9c2e4b6d8f0a1c3e5b7d9f2a4c6e8b0d1f3a", "enviadoEm": "2026-11-12T21:40:00", "status": "APROVADO_ORIENTADOR", "observacao": "Versão aprovada para a banca." },
-    { "id": 3, "tccId": 2, "enviadoPor": 4, "tipo": "PRE_BANCA", "versao": 1, "nomeOriginal": "comparativo-bancos.pdf", "caminhoStorage": "uploads/tcc-2/v1-comparativo-bancos.pdf", "mimeType": "application/pdf", "tamanhoBytes": 3355443, "hashSha256": "c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a4c6", "enviadoEm": "2026-11-05T18:05:00", "status": "APROVADO_ORIENTADOR", "observacao": "" },
-    { "id": 4, "tccId": 3, "enviadoPor": 5, "tipo": "PRE_BANCA", "versao": 1, "nomeOriginal": "chatbot-secretaria.pdf", "caminhoStorage": "uploads/tcc-3/v1-chatbot-secretaria.pdf", "mimeType": "application/pdf", "tamanhoBytes": 2621440, "hashSha256": "7d9f1b3d5f7b9d1f3b5d7f9b1d3f5b7d9f1b3d5f7b9d1f3b5d7f9b1d3f5b7d9f", "enviadoEm": "2026-10-30T10:22:00", "status": "APROVADO_ORIENTADOR", "observacao": "" },
-    { "id": 5, "tccId": 4, "enviadoPor": 6, "tipo": "PRE_BANCA", "versao": 1, "nomeOriginal": "gamificacao-logica.pdf", "caminhoStorage": "uploads/tcc-4/v1-gamificacao-logica.pdf", "mimeType": "application/pdf", "tamanhoBytes": 1572864, "hashSha256": "e1f3a5c7e9b1d3f5a7c9e1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b9d1f3", "enviadoEm": "2026-11-26T22:10:00", "status": "PENDENTE", "observacao": "" }
+    {
+      "id": 1,
+      "tccId": 1,
+      "enviadoPor": 1,
+      "tipo": "PRE_BANCA",
+      "versao": 1,
+      "nomeOriginal": "tcc-hortas-v1.pdf",
+      "caminhoStorage": "uploads/tcc-1/v1-tcc-hortas-v1.pdf",
+      "mimeType": "application/pdf",
+      "tamanhoBytes": 1843200,
+      "hashSha256": "9f2b1c7e4a0d3f6b8e5c2a1d7f4e9b3c6a8d0e2f5b7c9a1e3d6f8b0c2e4a6d8f",
+      "enviadoEm": "2026-10-28T19:12:00",
+      "status": "REJEITADO",
+      "observacao": "A metodologia está incompleta. Descreva como os testes com usuários foram feitos."
+    },
+    {
+      "id": 2,
+      "tccId": 1,
+      "enviadoPor": 1,
+      "tipo": "PRE_BANCA",
+      "versao": 2,
+      "nomeOriginal": "tcc-hortas-v2.pdf",
+      "caminhoStorage": "uploads/tcc-1/v2-tcc-hortas-v2.pdf",
+      "mimeType": "application/pdf",
+      "tamanhoBytes": 2017484,
+      "hashSha256": "1a3c5e7f9b2d4f6a8c0e1b3d5f7a9c2e4b6d8f0a1c3e5b7d9f2a4c6e8b0d1f3a",
+      "enviadoEm": "2026-11-12T21:40:00",
+      "status": "APROVADO_ORIENTADOR",
+      "observacao": "Versão aprovada para a banca."
+    },
+    {
+      "id": 3,
+      "tccId": 2,
+      "enviadoPor": 4,
+      "tipo": "PRE_BANCA",
+      "versao": 1,
+      "nomeOriginal": "comparativo-bancos.pdf",
+      "caminhoStorage": "uploads/tcc-2/v1-comparativo-bancos.pdf",
+      "mimeType": "application/pdf",
+      "tamanhoBytes": 3355443,
+      "hashSha256": "c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a4c6",
+      "enviadoEm": "2026-11-05T18:05:00",
+      "status": "APROVADO_ORIENTADOR",
+      "observacao": ""
+    },
+    {
+      "id": 4,
+      "tccId": 3,
+      "enviadoPor": 5,
+      "tipo": "PRE_BANCA",
+      "versao": 1,
+      "nomeOriginal": "chatbot-secretaria.pdf",
+      "caminhoStorage": "uploads/tcc-3/v1-chatbot-secretaria.pdf",
+      "mimeType": "application/pdf",
+      "tamanhoBytes": 2621440,
+      "hashSha256": "7d9f1b3d5f7b9d1f3b5d7f9b1d3f5b7d9f1b3d5f7b9d1f3b5d7f9b1d3f5b7d9f",
+      "enviadoEm": "2026-10-30T10:22:00",
+      "status": "APROVADO_ORIENTADOR",
+      "observacao": ""
+    },
+    {
+      "id": 5,
+      "tccId": 4,
+      "enviadoPor": 6,
+      "tipo": "PRE_BANCA",
+      "versao": 1,
+      "nomeOriginal": "gamificacao-logica.pdf",
+      "caminhoStorage": "uploads/tcc-4/v1-gamificacao-logica.pdf",
+      "mimeType": "application/pdf",
+      "tamanhoBytes": 1572864,
+      "hashSha256": "e1f3a5c7e9b1d3f5a7c9e1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b9d1f3",
+      "enviadoEm": "2026-11-26T22:10:00",
+      "status": "APROVADO_ORIENTADOR",
+      "observacao": ""
+    }
   ],
   "salas": [
-    { "id": 1, "nome": "Sala 101", "bloco": "A", "capacidade": 40, "possuiProjetor": true },
-    { "id": 2, "nome": "Laboratório 3", "bloco": "B", "capacidade": 30, "possuiProjetor": true },
-    { "id": 3, "nome": "Auditório", "bloco": "C", "capacidade": 120, "possuiProjetor": true },
-    { "id": 4, "nome": "Sala 205", "bloco": "A", "capacidade": 25, "possuiProjetor": false }
+    {
+      "id": 1,
+      "nome": "Sala 101",
+      "bloco": "A",
+      "capacidade": 40,
+      "possuiProjetor": true
+    },
+    {
+      "id": 2,
+      "nome": "Laboratório 3",
+      "bloco": "B",
+      "capacidade": 30,
+      "possuiProjetor": true
+    },
+    {
+      "id": 3,
+      "nome": "Auditório",
+      "bloco": "C",
+      "capacidade": 120,
+      "possuiProjetor": true
+    },
+    {
+      "id": 4,
+      "nome": "Sala 205",
+      "bloco": "A",
+      "capacidade": 25,
+      "possuiProjetor": false
+    }
   ],
   "disponibilidades": [
-    { "id": 1, "professorId": 1, "inicio": "2026-12-08T08:00:00", "fim": "2026-12-08T12:00:00" },
-    { "id": 2, "professorId": 1, "inicio": "2026-12-09T13:00:00", "fim": "2026-12-09T18:00:00" },
-    { "id": 3, "professorId": 2, "inicio": "2026-12-08T09:00:00", "fim": "2026-12-08T12:00:00" },
-    { "id": 4, "professorId": 2, "inicio": "2026-12-09T14:00:00", "fim": "2026-12-09T17:00:00" },
-    { "id": 5, "professorId": 3, "inicio": "2026-12-08T08:00:00", "fim": "2026-12-08T11:00:00" },
-    { "id": 6, "professorId": 3, "inicio": "2026-12-09T13:00:00", "fim": "2026-12-09T16:00:00" },
-    { "id": 7, "professorId": 4, "inicio": "2026-12-08T09:00:00", "fim": "2026-12-08T12:00:00" },
-    { "id": 8, "professorId": 5, "inicio": "2026-12-09T14:00:00", "fim": "2026-12-09T18:00:00" }
+    {
+      "id": 1,
+      "professorId": 1,
+      "inicio": "2026-12-08T08:00:00",
+      "fim": "2026-12-08T12:00:00"
+    },
+    {
+      "id": 2,
+      "professorId": 1,
+      "inicio": "2026-12-09T13:00:00",
+      "fim": "2026-12-09T18:00:00"
+    },
+    {
+      "id": 3,
+      "professorId": 2,
+      "inicio": "2026-12-08T09:00:00",
+      "fim": "2026-12-08T12:00:00"
+    },
+    {
+      "id": 4,
+      "professorId": 2,
+      "inicio": "2026-12-09T14:00:00",
+      "fim": "2026-12-09T17:00:00"
+    },
+    {
+      "id": 5,
+      "professorId": 3,
+      "inicio": "2026-12-08T08:00:00",
+      "fim": "2026-12-08T11:00:00"
+    },
+    {
+      "id": 6,
+      "professorId": 3,
+      "inicio": "2026-12-09T13:00:00",
+      "fim": "2026-12-09T16:00:00"
+    },
+    {
+      "id": 7,
+      "professorId": 4,
+      "inicio": "2026-12-08T09:00:00",
+      "fim": "2026-12-08T12:00:00"
+    },
+    {
+      "id": 8,
+      "professorId": 5,
+      "inicio": "2026-12-09T14:00:00",
+      "fim": "2026-12-09T18:00:00"
+    }
   ],
   "bancas": [
-    { "id": 1, "tccId": 2, "salaId": 1, "arquivoAvaliadoId": 3, "dataHoraInicio": "2026-12-10T14:00:00", "duracaoMinutos": 60, "modalidade": "PRESENCIAL", "linkRemoto": "", "status": "CONFIRMADA", "criadoEm": "2026-11-16T10:00:00" },
-    { "id": 2, "tccId": 3, "salaId": 3, "arquivoAvaliadoId": 4, "dataHoraInicio": "2026-11-26T09:00:00", "duracaoMinutos": 90, "modalidade": "HIBRIDA", "linkRemoto": "https://meet.google.com/abc-defg-hij", "status": "REALIZADA", "notaFinal": 7.83, "resultado": "APROVADO_COM_RESSALVAS", "prazoCorrecoes": "2026-12-11", "criadoEm": "2026-11-04T15:20:00" }
+    {
+      "id": 1,
+      "tccId": 2,
+      "salaId": 1,
+      "arquivoAvaliadoId": 3,
+      "dataHoraInicio": "2026-12-10T14:00:00",
+      "duracaoMinutos": 60,
+      "modalidade": "PRESENCIAL",
+      "linkRemoto": "",
+      "status": "CANCELADA",
+      "criadoEm": "2026-11-16T10:00:00"
+    },
+    {
+      "id": 2,
+      "tccId": 3,
+      "salaId": 3,
+      "arquivoAvaliadoId": 4,
+      "dataHoraInicio": "2026-11-26T09:00:00",
+      "duracaoMinutos": 90,
+      "modalidade": "HIBRIDA",
+      "linkRemoto": "https://meet.google.com/abc-defg-hij",
+      "status": "REALIZADA",
+      "notaFinal": 7.83,
+      "resultado": "APROVADO_COM_RESSALVAS",
+      "prazoCorrecoes": "2026-12-11",
+      "criadoEm": "2026-11-04T15:20:00"
+    },
+    {
+      "tccId": 1,
+      "salaId": 2,
+      "arquivoAvaliadoId": 2,
+      "dataHoraInicio": "2026-12-08T09:30:00",
+      "duracaoMinutos": 90,
+      "modalidade": "PRESENCIAL",
+      "linkRemoto": "",
+      "status": "REAGENDADA",
+      "criadoEm": "2026-12-03T23:40:20.753Z",
+      "id": 3
+    }
   ],
   "membrosBanca": [
-    { "id": 1, "bancaId": 1, "professorId": 2, "papel": "PRESIDENTE", "statusConvite": "ACEITO", "respondidoEm": "2026-11-16T12:00:00" },
-    { "id": 2, "bancaId": 1, "professorId": 1, "papel": "AVALIADOR", "statusConvite": "ACEITO", "respondidoEm": "2026-11-16T14:30:00" },
-    { "id": 3, "bancaId": 1, "professorId": 4, "papel": "AVALIADOR", "statusConvite": "ACEITO", "respondidoEm": "2026-11-17T09:10:00" },
-    { "id": 4, "bancaId": 1, "professorId": 3, "papel": "SUPLENTE", "statusConvite": "PENDENTE", "respondidoEm": null },
-    { "id": 5, "bancaId": 2, "professorId": 1, "papel": "PRESIDENTE", "statusConvite": "ACEITO", "respondidoEm": "2026-11-04T16:00:00" },
-    { "id": 6, "bancaId": 2, "professorId": 2, "papel": "AVALIADOR", "statusConvite": "ACEITO", "respondidoEm": "2026-11-05T08:30:00" },
-    { "id": 7, "bancaId": 2, "professorId": 3, "papel": "AVALIADOR", "statusConvite": "ACEITO", "respondidoEm": "2026-11-05T10:45:00" },
-    { "id": 8, "bancaId": 2, "professorId": 5, "papel": "SUPLENTE", "statusConvite": "ACEITO", "respondidoEm": "2026-11-06T13:00:00" }
+    {
+      "id": 1,
+      "bancaId": 1,
+      "professorId": 2,
+      "papel": "PRESIDENTE",
+      "statusConvite": "ACEITO",
+      "respondidoEm": "2026-11-16T12:00:00"
+    },
+    {
+      "id": 2,
+      "bancaId": 1,
+      "professorId": 1,
+      "papel": "AVALIADOR",
+      "statusConvite": "ACEITO",
+      "respondidoEm": "2026-11-16T14:30:00"
+    },
+    {
+      "id": 3,
+      "bancaId": 1,
+      "professorId": 4,
+      "papel": "AVALIADOR",
+      "statusConvite": "ACEITO",
+      "respondidoEm": "2026-11-17T09:10:00"
+    },
+    {
+      "id": 4,
+      "bancaId": 1,
+      "professorId": 3,
+      "papel": "SUPLENTE",
+      "statusConvite": "PENDENTE",
+      "respondidoEm": null
+    },
+    {
+      "id": 5,
+      "bancaId": 2,
+      "professorId": 1,
+      "papel": "PRESIDENTE",
+      "statusConvite": "ACEITO",
+      "respondidoEm": "2026-11-04T16:00:00"
+    },
+    {
+      "id": 6,
+      "bancaId": 2,
+      "professorId": 2,
+      "papel": "AVALIADOR",
+      "statusConvite": "ACEITO",
+      "respondidoEm": "2026-11-05T08:30:00"
+    },
+    {
+      "id": 7,
+      "bancaId": 2,
+      "professorId": 3,
+      "papel": "AVALIADOR",
+      "statusConvite": "ACEITO",
+      "respondidoEm": "2026-11-05T10:45:00"
+    },
+    {
+      "id": 8,
+      "bancaId": 2,
+      "professorId": 5,
+      "papel": "SUPLENTE",
+      "statusConvite": "ACEITO",
+      "respondidoEm": "2026-11-06T13:00:00"
+    },
+    {
+      "bancaId": 3,
+      "professorId": 1,
+      "papel": "PRESIDENTE",
+      "statusConvite": "ACEITO",
+      "respondidoEm": "2026-12-03T23:40:54.053Z",
+      "id": 9
+    },
+    {
+      "bancaId": 3,
+      "professorId": 4,
+      "papel": "AVALIADOR",
+      "statusConvite": "PENDENTE",
+      "respondidoEm": null,
+      "id": 10
+    },
+    {
+      "bancaId": 3,
+      "professorId": 2,
+      "papel": "AVALIADOR",
+      "statusConvite": "PENDENTE",
+      "respondidoEm": null,
+      "id": 11
+    },
+    {
+      "bancaId": 3,
+      "professorId": 5,
+      "papel": "SUPLENTE",
+      "statusConvite": "PENDENTE",
+      "respondidoEm": null,
+      "id": 12
+    }
   ],
   "avaliacoes": [
-    { "id": 1, "membroBancaId": 5, "nota": 8.5, "parecer": "Trabalho bem estruturado e com boa apresentação.", "exigeCorrecoes": false, "registradaEm": "2026-11-26T10:40:00" },
-    { "id": 2, "membroBancaId": 6, "nota": 7, "parecer": "Faltou comparar o chatbot com outras soluções do mercado. Incluir essa seção na versão final.", "exigeCorrecoes": true, "registradaEm": "2026-11-26T10:45:00" },
-    { "id": 3, "membroBancaId": 7, "nota": 8, "parecer": "Boa escolha do modelo de linguagem. Os testes poderiam ter mais usuários.", "exigeCorrecoes": false, "registradaEm": "2026-11-26T10:50:00" }
+    {
+      "id": 1,
+      "membroBancaId": 5,
+      "nota": 8.5,
+      "parecer": "Trabalho bem estruturado e com boa apresentação.",
+      "exigeCorrecoes": false,
+      "registradaEm": "2026-11-26T10:40:00"
+    },
+    {
+      "id": 2,
+      "membroBancaId": 6,
+      "nota": 7,
+      "parecer": "Faltou comparar o chatbot com outras soluções do mercado. Incluir essa seção na versão final.",
+      "exigeCorrecoes": true,
+      "registradaEm": "2026-11-26T10:45:00"
+    },
+    {
+      "id": 3,
+      "membroBancaId": 7,
+      "nota": 8,
+      "parecer": "Boa escolha do modelo de linguagem. Os testes poderiam ter mais usuários.",
+      "exigeCorrecoes": false,
+      "registradaEm": "2026-11-26T10:50:00"
+    }
   ],
   "atas": [
-    { "id": 1, "bancaId": 2, "caminhoPdf": "atas/banca-2.pdf", "geradaEm": "2026-11-26T11:00:00", "assinada": true }
+    {
+      "id": 1,
+      "bancaId": 2,
+      "caminhoPdf": "atas/banca-2.pdf",
+      "geradaEm": "2026-11-26T11:00:00",
+      "assinada": true
+    }
   ],
   "notificacoes": [
-    { "id": 1, "usuarioId": 4, "bancaId": 1, "tipo": "AGENDAMENTO", "mensagem": "Sua banca foi confirmada para 10/12/2026 às 14:00 na Sala 101.", "lida": false, "enviadaEm": "2026-11-18T09:00:00" },
-    { "id": 2, "usuarioId": 2, "bancaId": 1, "tipo": "CONVITE", "mensagem": "Você foi convidado como avaliador da banca de Bruno Souza.", "lida": true, "enviadaEm": "2026-11-16T10:05:00" },
-    { "id": 3, "usuarioId": 8, "bancaId": 1, "tipo": "CONVITE", "mensagem": "Você foi convidado como suplente da banca de Bruno Souza.", "lida": false, "enviadaEm": "2026-11-16T10:05:00" },
-    { "id": 4, "usuarioId": 5, "bancaId": 2, "tipo": "RESULTADO", "mensagem": "Resultado da banca: aprovado com ressalvas (nota 7,83). Prazo para correções: 11/12/2026.", "lida": false, "enviadaEm": "2026-11-26T11:00:00" },
-    { "id": 5, "usuarioId": 1, "bancaId": null, "tipo": "ENVIO_ARQUIVO", "mensagem": "A versão 2 do seu PDF foi aprovada pelo orientador. Você já pode solicitar a banca.", "lida": false, "enviadaEm": "2026-11-14T08:30:00" },
-    { "id": 6, "usuarioId": 2, "bancaId": null, "tipo": "ENVIO_ARQUIVO", "mensagem": "Fernanda Alves enviou a versão 1 do TCC para aprovação.", "lida": false, "enviadaEm": "2026-11-26T22:10:00" }
+    {
+      "id": 1,
+      "usuarioId": 4,
+      "bancaId": 1,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "Sua banca foi confirmada para 10/12/2026 às 14:00 na Sala 101.",
+      "lida": false,
+      "enviadaEm": "2026-11-18T09:00:00"
+    },
+    {
+      "id": 2,
+      "usuarioId": 2,
+      "bancaId": 1,
+      "tipo": "CONVITE",
+      "mensagem": "Você foi convidado como avaliador da banca de Bruno Souza.",
+      "lida": true,
+      "enviadaEm": "2026-11-16T10:05:00"
+    },
+    {
+      "id": 3,
+      "usuarioId": 8,
+      "bancaId": 1,
+      "tipo": "CONVITE",
+      "mensagem": "Você foi convidado como suplente da banca de Bruno Souza.",
+      "lida": false,
+      "enviadaEm": "2026-11-16T10:05:00"
+    },
+    {
+      "id": 4,
+      "usuarioId": 5,
+      "bancaId": 2,
+      "tipo": "RESULTADO",
+      "mensagem": "Resultado da banca: aprovado com ressalvas (nota 7,83). Prazo para correções: 11/12/2026.",
+      "lida": false,
+      "enviadaEm": "2026-11-26T11:00:00"
+    },
+    {
+      "id": 5,
+      "usuarioId": 1,
+      "tipo": "ENVIO_ARQUIVO",
+      "mensagem": "A versão 2 do seu PDF foi aprovada pelo orientador. Você já pode solicitar a banca.",
+      "lida": true,
+      "enviadaEm": "2026-11-14T08:30:00"
+    },
+    {
+      "id": 6,
+      "usuarioId": 2,
+      "tipo": "ENVIO_ARQUIVO",
+      "mensagem": "Fernanda Alves enviou a versão 1 do TCC para aprovação.",
+      "lida": false,
+      "enviadaEm": "2026-11-26T22:10:00"
+    },
+    {
+      "usuarioId": 6,
+      "tipo": "ENVIO_ARQUIVO",
+      "mensagem": "A versão 1 do seu PDF foi aprovada pelo orientador. Você já pode solicitar a banca.",
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:35:56.249Z",
+      "id": 7
+    },
+    {
+      "usuarioId": 2,
+      "tipo": "CONVITE",
+      "mensagem": "Você foi convidado como presidente da banca de Ana Aluna em 08/12/2026, 09:30.",
+      "bancaId": 3,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:40:20.843Z",
+      "id": 8
+    },
+    {
+      "usuarioId": 7,
+      "tipo": "CONVITE",
+      "mensagem": "Você foi convidado como avaliador da banca de Ana Aluna em 08/12/2026, 09:30.",
+      "bancaId": 3,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:40:20.844Z",
+      "id": 9
+    },
+    {
+      "usuarioId": 9,
+      "tipo": "CONVITE",
+      "mensagem": "Você foi convidado como avaliador da banca de Ana Aluna em 08/12/2026, 09:30.",
+      "bancaId": 3,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:40:20.844Z",
+      "id": 10
+    },
+    {
+      "usuarioId": 10,
+      "tipo": "CONVITE",
+      "mensagem": "Você foi convidado como suplente da banca de Ana Aluna em 08/12/2026, 09:30.",
+      "bancaId": 3,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:40:20.844Z",
+      "id": 11
+    },
+    {
+      "usuarioId": 3,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "Ana Aluna solicitou banca para 08/12/2026, 09:30. Aguardando confirmação.",
+      "bancaId": 3,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:40:20.844Z",
+      "id": 12
+    },
+    {
+      "usuarioId": 2,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "A banca foi reagendada para 08/12/2026, 09:30 (Laboratório 3).",
+      "bancaId": 3,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:43:31.268Z",
+      "id": 13
+    },
+    {
+      "usuarioId": 9,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "A banca foi reagendada para 08/12/2026, 09:30 (Laboratório 3).",
+      "bancaId": 3,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:43:31.268Z",
+      "id": 14
+    },
+    {
+      "usuarioId": 7,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "A banca foi reagendada para 08/12/2026, 09:30 (Laboratório 3).",
+      "bancaId": 3,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:43:31.269Z",
+      "id": 15
+    },
+    {
+      "usuarioId": 10,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "A banca foi reagendada para 08/12/2026, 09:30 (Laboratório 3).",
+      "bancaId": 3,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:43:31.269Z",
+      "id": 16
+    },
+    {
+      "usuarioId": 1,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "A banca foi reagendada para 08/12/2026, 09:30 (Laboratório 3).",
+      "bancaId": 3,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:43:31.269Z",
+      "id": 17
+    },
+    {
+      "usuarioId": 7,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "A banca de 10/12/2026, 14:00 foi cancelada pela coordenação. Motivo: porque eu quero",
+      "bancaId": 1,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:43:50.716Z",
+      "id": 18
+    },
+    {
+      "usuarioId": 9,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "A banca de 10/12/2026, 14:00 foi cancelada pela coordenação. Motivo: porque eu quero",
+      "bancaId": 1,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:43:50.717Z",
+      "id": 19
+    },
+    {
+      "usuarioId": 8,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "A banca de 10/12/2026, 14:00 foi cancelada pela coordenação. Motivo: porque eu quero",
+      "bancaId": 1,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:43:50.717Z",
+      "id": 20
+    },
+    {
+      "usuarioId": 4,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "A banca de 10/12/2026, 14:00 foi cancelada pela coordenação. Motivo: porque eu quero",
+      "bancaId": 1,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:43:50.718Z",
+      "id": 21
+    },
+    {
+      "usuarioId": 2,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "A banca de 10/12/2026, 14:00 foi cancelada pela coordenação. Motivo: porque eu quero",
+      "bancaId": 1,
+      "lida": false,
+      "enviadaEm": "2026-12-03T23:43:50.717Z",
+      "id": 22
+    }
   ]
 }

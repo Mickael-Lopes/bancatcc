@@ -211,7 +211,7 @@ export default function SolicitarBanca() {
       if (Object.keys(encontrados).length > 0) return;
       const nova: NovaBanca = {
         tccId: tcc.id,
-        salaId: precisaSala(form.modalidade) ? Number(form.salaId) : null,
+        salaId: precisaSala(form.modalidade) ? Number(form.salaId) : undefined,
         arquivoAvaliadoId: arquivoAprovado.id,
         dataHoraInicio: `${form.dataHora}:00`,
         duracaoMinutos: Number(form.duracaoMinutos),

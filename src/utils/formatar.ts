@@ -54,3 +54,9 @@ export function iniciais(nome: string): string {
 export function paraInputDataHora(valor: string): string {
   return valor.slice(0, 16);
 }
+
+export function paraDataLocal(data: Date = new Date()): string {
+  const mes = String(data.getMonth() + 1).padStart(2, '0');
+  const dia = String(data.getDate()).padStart(2, '0');
+  return `${data.getFullYear()}-${mes}-${dia}`;
+}

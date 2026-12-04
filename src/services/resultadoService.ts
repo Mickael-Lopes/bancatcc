@@ -2,7 +2,7 @@ import type { Avaliacao } from '../models/Avaliacao';
 import { avaliacoesCompletas, calcularNotaFinal, definirResultado } from '../models/Banca';
 import type { Banca, ResultadoBanca } from '../models/Banca';
 import type { MembroBanca } from '../models/MembroBanca';
-import { formatarNota, formatarRotulo } from '../utils/formatar';
+import { formatarNota, formatarRotulo, paraDataLocal } from '../utils/formatar';
 import { alunoService } from './alunoService';
 import { avaliacaoService } from './avaliacaoService';
 import { bancaService, membroBancaService } from './bancaService';
@@ -25,7 +25,7 @@ const DIAS_PARA_CORRECOES = 15;
 function somarDias(dias: number): string {
   const data = new Date();
   data.setDate(data.getDate() + dias);
-  return data.toISOString().slice(0, 10);
+  return paraDataLocal(data);
 }
 
 export async function registrarAvaliacao(

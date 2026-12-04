@@ -82,7 +82,7 @@ export default function AgendaBancas() {
   const tccDa = (b: Banca) => tccs.find((t) => t.id === b.tccId);
   const alunoDa = (b: Banca) => alunos.find((a) => a.id === tccDa(b)?.alunoId);
   const nomeProfessor = (id: number) => professores.find((p) => p.id === id)?.usuario?.nome ?? '—';
-  const nomeSala = (id: number | null) => (id ? (salas.find((s) => s.id === id)?.nome ?? '—') : 'Remota');
+  const nomeSala = (id?: number) => (id ? (salas.find((s) => s.id === id)?.nome ?? '—') : 'Remota');
   const visiveis = bancas.filter((b) => filtro === 'TODAS' || b.status === filtro);
   const contar = (status: StatusBanca) => bancas.filter((b) => b.status === status).length;
 
@@ -200,7 +200,7 @@ export default function AgendaBancas() {
       await bancaService.atualizar(banca.id, {
         dataHoraInicio,
         duracaoMinutos: Number(form.duracaoMinutos),
-        salaId: precisaSala ? Number(form.salaId) : null,
+        salaId: precisaSala ? Number(form.salaId) : undefined,
         status: 'REAGENDADA',
       });
       await avisarEnvolvidos(banca, `A banca foi reagendada para ${formatarDataHora(dataHoraInicio)} (${precisaSala ? nomeSala(Number(form.salaId)) : 'remota'}).`);

@@ -3,7 +3,7 @@ export type TipoNotificacao = 'CONVITE' | 'AGENDAMENTO' | 'LEMBRETE' | 'ENVIO_AR
 export interface Notificacao {
   id: number;
   usuarioId: number;
-  bancaId: number | null;
+  bancaId?: number;
   tipo: TipoNotificacao;
   mensagem: string;
   lida: boolean;
